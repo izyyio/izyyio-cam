@@ -1016,9 +1016,9 @@ function paintExtras(t){
    const [l,r]=[mid(p[33],p[133]),mid(p[362],p[263])].sort((a,b)=>a.x-b.x);
    const d=Math.hypot(r.x-l.x,r.y-l.y);if(d>5){
     if(glowGlasses.complete&&glowGlasses.naturalWidth){
-     const fw=Math.hypot(p[234].x-p[454].x,p[234].y-p[454].y);const w=Math.max(d*3.15,fw*1.10),h=Math.max(w*glowGlasses.naturalHeight/glowGlasses.naturalWidth,d*.78);
+     const fw=Math.hypot(p[234].x-p[454].x,p[234].y-p[454].y);const w=fw*.93,h=w*glowGlasses.naturalHeight/glowGlasses.naturalWidth;
      ctx.save();ctx.translate((l.x+r.x)/2,(l.y+r.y)/2);ctx.rotate(Math.atan2(r.y-l.y,r.x-l.x));
-     ctx.drawImage(glowGlasses,-w/2,-h/2+d*.20,w,h);ctx.restore();
+     ctx.drawImage(glowGlasses,-w/2,-h/2+d*.12,w,h);ctx.restore();
     }
    }
   }
