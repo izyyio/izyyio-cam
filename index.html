@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>izyyio cam</title><meta name="izyyio-build" content="2026-12-06-r31"><style>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>izyyio cam</title><meta name="izyyio-build" content="2026-12-06-r32"><style>
 *{box-sizing:border-box} :root{color-scheme:light} body{margin:0;background:#f5f5f3;color:#111;font-family:Arial,Helvetica,sans-serif} button,input{font:inherit} button{cursor:pointer} .shell{max-width:1440px;margin:auto;padding:26px 4vw 32px} header{display:flex;justify-content:flex-end;align-items:center;border-bottom:1px solid;padding-bottom:14px;min-height:38px;font-size:11px;font-weight:400;letter-spacing:.16em} .mark{display:none} .hero{display:none} h1{font-size:clamp(64px,12vw,170px);line-height:.75;letter-spacing:-.105em;margin:0;font-weight:900} .sub{display:none} main{display:grid;grid-template-columns:minmax(0,1fr) 285px;border:1px solid;min-height:420px} .stage{position:relative;background:#141414;overflow:hidden;min-width:0;aspect-ratio:4/3;align-self:center} canvas{width:100%;height:100%;display:block;object-fit:contain} video{display:none} .hud{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:start;padding:16px;color:white;font-size:10px;letter-spacing:.15em;mix-blend-mode:difference} .cross{font-size:22px} .start{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;background:#151515;gap:17px;padding:25px}.start strong{font-size:clamp(28px,5vw,55px);letter-spacing:-.06em}.start small{color:#aaa;font-size:12px;line-height:1.6}.start button{background:white;color:black;border:1px solid white;padding:15px 24px;font-weight:800;letter-spacing:.12em;font-size:12px}.start button:disabled{opacity:.5;cursor:wait} aside{border-left:1px solid;display:flex;flex-direction:column;background:#fff}.section{padding:22px 20px;border-bottom:1px solid}.section:last-child{border-bottom:0}.kicker{font-size:10px;letter-spacing:.16em;font-weight:700;color:#666;margin-bottom:18px}.label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.08em;gap:8px}.control{margin-bottom:26px}.control:last-child{margin:0}input[type=range]{width:100%;accent-color:#111;margin:15px 0 4px;cursor:ew-resize}.ends{display:flex;justify-content:space-between;font-size:9px;color:#777;letter-spacing:.1em}.switch{position:relative;width:46px;height:23px;border:1px solid #111;background:#fff;padding:2px}.switch:before{content:'';display:block;width:17px;height:17px;background:#111;transition:transform .2s}.switch[aria-checked=true]{background:#111}.switch[aria-checked=true]:before{background:white;transform:translateX(23px)}.note{font-size:11px;line-height:1.7;color:#666;margin:12px 0 0}.gesture{display:flex;justify-content:space-between;gap:10px;font-size:11px;padding:8px 0;border-top:1px solid #ddd}.gesture b{font-size:10px;letter-spacing:.08em}.status{margin-top:auto}.status p{font-size:11px;line-height:1.5;overflow-wrap:anywhere}.stop{width:100%;background:#111;color:white;border:1px solid #111;padding:12px;font-size:10px;letter-spacing:.15em;font-weight:700}.foot{display:flex;justify-content:flex-end;font-size:10px;letter-spacing:.12em;padding-top:15px;color:#555}.hidden{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid}.hero{align-items:start}.sub{font-size:9px} .stage{min-height:240px}.shell{padding:20px 3vw}.foot{gap:12px}.section{padding:18px}}
 
 .brandbar{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:25px 30px;color:#fff;mix-blend-mode:difference;pointer-events:none}.brandbar strong{font-size:clamp(30px,5vw,72px);line-height:.85;letter-spacing:-.085em;font-weight:900}.brandbar b{font-size:18px;letter-spacing:-.05em}.hud{top:auto;bottom:0;padding:20px 30px}.stage-actions{position:absolute;bottom:17px;right:22px;display:flex;gap:6px;z-index:7}.stage-actions button{border:1px solid #fff;background:#111;color:#fff;font-size:10.5px;letter-spacing:.1em;padding:12px 15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;height:40px;line-height:1;box-sizing:border-box;border-radius:2px}.stage-actions button:hover{background:white;color:black}.effect-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}.effect-row:first-of-type{border-top:0;padding-top:0}.effect-row .effect-name{font-size:11px;letter-spacing:.1em;font-weight:700}.effect-row small{display:block;opacity:.68;font-size:10px;line-height:1.35;margin-top:3px}.beauty-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}.mini-control .label{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.08em}.mini-control input[type=range]{width:100%}.section .subkicker{margin-top:16px;margin-bottom:6px;font-size:10px;letter-spacing:.12em;opacity:.7}.stage:fullscreen,.stage.immersive{width:100vw;height:100dvh;aspect-ratio:auto!important;background:black}.stage.immersive{position:fixed;inset:0;z-index:1000}.stage:fullscreen canvas,.stage.immersive canvas{object-fit:cover}.stage:fullscreen .brandbar,.stage.immersive .brandbar{padding:32px 4vw}.stage:fullscreen .brandbar strong,.stage.immersive .brandbar strong{font-size:clamp(48px,9vw,130px)}.stage:fullscreen .brandbar b,.stage.immersive .brandbar b{font-size:26px}.immersive-panel{position:absolute;z-index:8;bottom:65px;right:22px;width:min(290px,85vw);background:#fff;color:#111;border:1px solid #111;padding:19px;box-shadow:0 0 0 1px #fff}.immersive-panel .control{margin:14px 0}.immersive-panel{max-height:calc(100dvh - 100px);overflow-y:auto}.stage:fullscreen .immersive-panel,.stage.immersive .immersive-panel{background:rgba(0,0,0,.24);color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:0 12px 28px rgba(0,0,0,.25);backdrop-filter:blur(10px)}.stage:fullscreen .immersive-panel .label,.stage:fullscreen .immersive-panel .kicker,.stage:fullscreen .immersive-panel .ends,.stage.immersive .immersive-panel .label,.stage.immersive .immersive-panel .kicker,.stage.immersive .immersive-panel .ends{text-shadow:0 1px 6px rgba(0,0,0,.75)}.stage:fullscreen .immersive-panel .switch,.stage.immersive .immersive-panel .switch{border-color:#fff;background:rgba(255,255,255,.08)}.stage:fullscreen .immersive-panel input[type=range],.stage.immersive .immersive-panel input[type=range]{accent-color:#fff}.stage:not(:fullscreen):not(.immersive) #quick{display:none}.stage:not(:fullscreen):not(.immersive) .immersive-panel{display:none!important}.stage-actions button:focus-visible{outline:2px solid white;outline-offset:3px}.start{z-index:3}.hero h1{font-size:clamp(64px,10vw,145px)}
@@ -624,8 +624,42 @@ function autoSteam(t){return interactionEnabled&&handEnabled&&handState==='fist'
 function autoLove(t){return interactionEnabled&&handEnabled&&handState==='peace'&&gestureApplied==='peace'&&autoHandArmed&&t-confirmedHandAt<120;}
 function paintGlass(t){}
 function updateSeg(t){segmenter.segmentForVideo(video,t,res=>{const m=res.confidenceMasks?.[res.confidenceMasks.length>1?1:0];if(!m)return;const src=m.getAsFloat32Array(),w=m.width,h=m.height;const next=new Float32Array(MW*MH);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const sx=Math.min(w-1,Math.floor((1-(x+.5)/MW)*w)),sy=Math.min(h-1,Math.floor((y+.5)/MH*h));next[y*MW+x]=src[sy*w+sx]}maskData=next;});}
-function background(){mirror(sc,MW,MH);frameRGB=sc.getImageData(0,0,MW,MH).data;if(!maskData)return;const n=MW*MH;if(!clean){clean=new Uint8ClampedArray(n*4);known=new Uint8Array(n)}for(let i=0;i<n;i++)if(maskData[i]<.15){let k=i*4;for(let c=0;c<3;c++)clean[k+c]=frameRGB[k+c];clean[k+3]=255;known[i]=1} // nearest known background for never-observed pixels
-const result=new Uint8ClampedArray(clean), seen=new Uint8Array(known),q=new Int32Array(n);let head=0,tail=0;for(let i=0;i<n;i++)if(seen[i])q[tail++]=i;while(head<tail){const i=q[head++],x=i%MW;for(const j of [x?i-1:-1,x<MW-1?i+1:-1,i-MW,i+MW])if(j>=0&&j<n&&!seen[j]){seen[j]=1;result.set(result.subarray(i*4,i*4+4),j*4);q[tail++]=j}}for(let i=0;i<n;i++)if(!seen[i]){result[i*4]=result[i*4+1]=result[i*4+2]=35;result[i*4+3]=255}pc.putImageData(new ImageData(result,MW,MH),0,0)}
+
+// Retain actual visible background, reject uncertain silhouette pixels, and interpolate only missing areas.
+let bgSession=-1,bgPlateReady=false,bgLast=null;
+const bgDetail=canvas(1,1),bgDetailCtx=bgDetail.getContext('2d');
+const bgAlpha=canvas(MW,MH),bgAlphaCtx=bgAlpha.getContext('2d');
+function background(){
+ mirror(sc,MW,MH);frameRGB=sc.getImageData(0,0,MW,MH).data;if(!maskData)return;
+ const n=MW*MH,W=out.width,H=out.height;
+ if(bgSession!==session||bgDetail.width!==W||bgDetail.height!==H){bgSession=session;bgDetail.width=W;bgDetail.height=H;bgPlateReady=false;bgLast=null;clean=null;known=null;}
+ if(!clean){clean=new Uint8ClampedArray(n*4);known=new Uint8Array(n);}
+ // Preserve the plate during the disappearance; do not learn changing person edges.
+ if(progress>.005&&bgPlateReady)return;
+ const safe=new Uint8Array(n),alpha=bgAlphaCtx.createImageData(MW,MH);
+ for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){
+  const i=y*MW+x;let m=0;
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&xx<MW&&yy>=0&&yy<MH)m=Math.max(m,maskData[yy*MW+xx]);}
+  if(m<.075){safe[i]=1;known[i]=1;clean.set(frameRGB.subarray(i*4,i*4+4),i*4);clean[i*4+3]=255;alpha.data[i*4+3]=255;}
+ }
+ bgAlphaCtx.putImageData(alpha,0,0);
+ // Full-resolution cached real pixels; merge only confident background.
+ const tmp=bgWork; if(tmp.width!==W||tmp.height!==H){tmp.width=W;tmp.height=H;}
+ bgWorkCtx.clearRect(0,0,W,H);bgWorkCtx.globalCompositeOperation='source-over';mirror(bgWorkCtx,W,H);bgWorkCtx.globalCompositeOperation='destination-in';bgWorkCtx.drawImage(bgAlpha,0,0,W,H);bgWorkCtx.globalCompositeOperation='source-over';bgDetailCtx.drawImage(tmp,0,0);
+ // Interpolate along both axes, preferring the shortest matching boundary pair.
+ const result=new Uint8ClampedArray(clean),dist=new Float32Array(n);dist.fill(Infinity);
+ function put(i,a,b,t,score){if(score>=dist[i])return;dist[i]=score;for(let c=0;c<3;c++)result[i*4+c]=clean[a*4+c]*(1-t)+clean[b*4+c]*t;result[i*4+3]=255;}
+ for(let y=0;y<MH;y++){let a=-1;for(let x=0;x<MW;x++){let i=y*MW+x;if(!known[i])continue;if(a>=0&&i-a>1){for(let j=a+1;j<i;j++)put(j,a,i,(j-a)/(i-a),i-a);}a=i;}}
+ for(let x=0;x<MW;x++){let a=-1;for(let y=0;y<MH;y++){let i=y*MW+x;if(!known[i])continue;if(a>=0&&i-a>MW){for(let j=a+MW;j<i;j+=MW)put(j,a,i,(j-a)/(i-a),(i-a)/MW);}a=i;}}
+ const q=new Int32Array(n),seen=new Uint8Array(n);let head=0,tail=0;
+ for(let i=0;i<n;i++)if(known[i]||Number.isFinite(dist[i])){seen[i]=1;q[tail++]=i;}
+ if(!tail)return;
+ while(head<tail){const i=q[head++],x=i%MW;for(const j of [x?i-1:-1,x<MW-1?i+1:-1,i-MW,i+MW])if(j>=0&&j<n&&!seen[j]){seen[j]=1;result.set(result.subarray(i*4,i*4+4),j*4);q[tail++]=j;}}
+ // Smooth synthetic areas only, never the real background.
+ for(let pass=0;pass<8;pass++){const prev=new Uint8ClampedArray(result);for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){const i=y*MW+x;if(known[i])continue;for(let c=0;c<3;c++){const k=i*4+c;result[k]=(prev[k]*2+prev[k-4]+prev[k+4]+prev[k-MW*4]+prev[k+MW*4])/6;}}}
+ pc.putImageData(new ImageData(result,MW,MH),0,0);bgPlateReady=true;
+}
+const bgWork=canvas(1,1),bgWorkCtx=bgWork.getContext('2d');
 const clamp=v=>Math.max(0,Math.min(1,v));const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
 function threshold(x,y){return .07+.67*(.76*x/MW+.12*y/MH+.12*noise(x,y))}
 let seededDensity=0, returnPeak=0, wasClosed=false;
@@ -707,15 +741,15 @@ const fadeMask=canvas(1,1), fadeMaskCtx=fadeMask.getContext('2d');
 function draw(){
  const W=out.width,H=out.height;
  ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.globalAlpha=1;mirror(ctx,W,H);
- if(progress<=.0001||!maskData||!clean)return;
+ if(progress<=.0001||!maskData||!clean||!bgPlateReady)return;
  const effect=ease(progress), blurPx=Math.max(.1,effect*W*.038);
  const img=mc.createImageData(MW,MH);
  // Expand the person mask to remove hair and soft silhouette edges.
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){let v=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&xx<MW&&yy>=0&&yy<MH)v=Math.max(v,maskData[yy*MW+xx]);}img.data[(y*MW+x)*4+3]=Math.round(ease((v-.035)/.32)*255);}
  mc.putImageData(img,0,0);
- if(fadeMask.width!==W||fadeMask.height!==H){fadeMask.width=W;fadeMask.height=H;}
+ if(fadeMask.width!==W||fadeMask.height!==H){fadeMask.width=W;fadeMask.height=H;}if(fg.width!==W||fg.height!==H){fg.width=W;fg.height=H;}
  fadeMaskCtx.clearRect(0,0,W,H);fadeMaskCtx.filter=`blur(${Math.max(1,W*.002)}px)`;fadeMaskCtx.drawImage(mask,0,0,W,H);fadeMaskCtx.filter='none';
- fc.clearRect(0,0,W,H);fc.globalCompositeOperation='source-over';fc.drawImage(plate,0,0,W,H);fc.globalCompositeOperation='destination-in';fc.drawImage(fadeMask,0,0);fc.globalCompositeOperation='source-over';
+ fc.clearRect(0,0,W,H);fc.globalCompositeOperation='source-over';fc.drawImage(plate,0,0,W,H);fc.drawImage(bgDetail,0,0,W,H);fc.globalCompositeOperation='destination-in';fc.drawImage(fadeMask,0,0);fc.globalCompositeOperation='source-over';
  ctx.globalAlpha=effect;ctx.drawImage(fg,0,0);ctx.globalAlpha=1;
  if(progress>=.999)return;
  fc.clearRect(0,0,W,H);mirror(fc,W,H);fc.globalCompositeOperation='destination-in';fc.drawImage(mask,0,0,W,H);fc.globalCompositeOperation='source-over';
@@ -1209,7 +1243,7 @@ if(cr&&sideSettings){const row=document.createElement('div');row.className='brig
 for(const r of document.querySelectorAll('.beauty-range')){const p=r.parentElement;if(!p.querySelector('.beauty-reset')){const b=document.createElement('button');b.type='button';b.className='beauty-reset brightness-reset';b.textContent='↺';b.onclick=()=>{beautyStrength=30;syncBeauty();};p.append(b);}}
 const glassesSide=document.createElement('div');glassesSide.className='effect-row';glassesSide.innerHTML='<div class="effect-name">GLASSES</div><button type="button">SELECT</button>';glassesSide.querySelector('button').onclick=showGlasses;faceSection?.append(glassesSide);
 const hatSide=document.createElement('div');hatSide.className='effect-row';hatSide.innerHTML='<div class="effect-name">HAT</div><button type="button">SELECT</button>';hatSide.querySelector('button').onclick=showHat;faceSection?.append(hatSide);
-const build=document.createElement('span');build.id='buildMarker';build.textContent='R31';build.title='IZYYIO CAM build 2026-12-06-r31';document.querySelector('.foot')?.append(build);
+const build=document.createElement('span');build.id='buildMarker';build.textContent='R32';build.title='IZYYIO CAM build 2026-12-06-r32';document.querySelector('.foot')?.append(build);
 const drawRing=document.createElement('div');drawRing.id='drawRing';drawRing.hidden=true;document.body.append(drawRing);
 function updateDrawRing(e){if(!drawMode||!running){drawRing.hidden=true;return;}const host=document.fullscreenElement||document.body;if(drawRing.parentElement!==host)host.append(drawRing);const size=Number($(drawTool==='eraser'?'eraserSize':'brushSize').value)*textView().scale;drawRing.style.width=drawRing.style.height=Math.max(1,size)+'px';drawRing.style.left=e.clientX+'px';drawRing.style.top=e.clientY+'px';drawRing.hidden=false;out.style.cursor='none';}
 for(const event of ['pointerenter','pointermove','pointerdown'])out.addEventListener(event,updateDrawRing);
